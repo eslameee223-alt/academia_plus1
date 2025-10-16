@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>كورس HTML — Academia Plus</title>
+  <link rel="stylesheet" href="course-html.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand">Academia Plus</a>
+      <nav class="top-nav">
+        <a href="html-course.html">HTML</a>
+        <a href="course-css.html">CSS</a>
+        <a href="#youtube">مصادر</a>
+        <a href="#cert">الشهادة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" data-aos="fade-up">
+      <h1>كورس HTML — من الأساس حتى الإحتراف</h1>
+      <p class="lead">شرح مُوسع، أمثلة عملية، اختبارات ثابتة داخل الصفحة (HTML)، متابعة حفظ التقدم، وشهادة إتمام.</p>
+    </section>
+
+    <!-- ===== HTML LEVEL 1 ===== -->
+    <section id="html-l1" class="level" data-aos="fade-up">
+      <h2>المستوى 1 — أساسيات HTML</h2>
+
+      <article class="lesson">
+        <h3>مقدمة مكثفة وبنية الصفحة</h3>
+        <p>
+          HTML هي لغة توصيف تُستخدم لبناء هيكل صفحات الويب. كل صفحة تبدأ بالـ
+          <code>&lt;!DOCTYPE html&gt;</code> لتحديد نسخة HTML للمتصفح. وثيقة HTML تنقسم عادةً إلى:
+        </p>
+        <ul>
+          <li><strong>&lt;head&gt;</strong>: يحتوي عناصر تعريف مثل <code>&lt;meta charset="utf-8"&gt;</code>, <code>&lt;title&gt;</code>, وروابط إلى ملفات CSS/JS.</li>
+          <li><strong>&lt;body&gt;</strong>: يحتوي المحتوى الظاهر للمستخدم: عناوين، فقرات، صور، قوائم، نماذج، إلخ.</li>
+        </ul>
+        <p>
+          أمثلة مُفصّلة مع ملاحظات: (اقرأ بتركيز — هذه أساسيات تطبيقية)
+        </p>
+        <pre class="code">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;مثال صفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+  &lt;p&gt;فقرة توضيحية &lt;strong&gt;هنا&lt;/strong&gt; مثال عملي.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+        <h4>الوسوم الأساسية وشرح كل وسم بدقة</h4>
+        <ul>
+          <li><strong>&lt;h1&gt; ... &lt;h6&gt;</strong> — تستخدم للعناوين، يجب عدم تخطي التسلسل اللوجيكي للـ headings.</li>
+          <li><strong>&lt;p&gt;</strong> — فقرة. لا تضع عناصر block-level بداخلها.</li>
+          <li><strong>&lt;a href="..."&gt;</strong> — رابط. استخدم <code>rel="noopener noreferrer"</code> مع <code>target="_blank"</code> لتحسين الأمان.</li>
+          <li><strong>&lt;img src alt&gt;</strong> — الصورة: اجعل <code>alt</code> وصفاً موجزاً لتحسين الوصول (accessibility).</li>
+          <li><strong>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</strong> — قوائم غير مرتبة / مرتبة.</li>
+        </ul>
+
+        <h4>نصائح عملية</h4>
+        <ol>
+          <li>ضع دائماً <code>lang</code> على عنصر <code>&lt;html&gt;</code>.</li>
+          <li>استخدم وسوم دلالية (semantic tags) لسهولة الصيانة وتحسين SEO.</li>
+          <li>ضع موارد CSS وJS منفصلة عند الانتاج لتسهيل الكاش والتحميل.</li>
+        </ol>
+      </article>
+
+      <article class="lesson">
+        <h3>نماذج تطبيقية وتمارين</h3>
+        <p>كمثال عملي: إنشاء بطاقة بسيطة بها صورة وعنوان ووصف وزر رابط. تأكد من استخدام سمات الـ alt والaria عند الحاجة.</p>
+        <pre class="code">
+&lt;article class="card"&gt;
+  &lt;img src="avatar.jpg" alt="صورة الطالب" /&gt;
+  &lt;h3&gt;عنوان البطاقة&lt;/h3&gt;
+  &lt;p&gt;وصف مختصر هنا...&lt;/p&gt;
+  &lt;a href="#" class="btn"&gt;تفاصيل&lt;/a&gt;
+&lt;/article&gt;
+        </pre>
+      </article>
+
+      <!-- HTML L1 QUIZ (10 questions) -->
+      <div class="quiz">
+        <h4>اختبار المستوى 1 — 10 أسئلة</h4>
+        <form id="quiz-html-l1" class="quiz-form">
+          <ol>
+            <li>
+              ما وسم الفقرة؟<br>
+              <label><input type="radio" name="q0" value="0" required> &lt;p&gt;</label>
+              <label><input type="radio" name="q0" value="1"> &lt;div&gt;</label>
+              <label><input type="radio" name="q0" value="2"> &lt;span&gt;</label>
+            </li>
+
+            <li>
+              أين نضع <code>&lt;meta charset="utf-8"&gt;</code>?<br>
+              <label><input type="radio" name="q1" value="0" required> داخل &lt;head&gt;</label>
+              <label><input type="radio" name="q1" value="1"> داخل &lt;body&gt;</label>
+            </li>
+
+            <li>
+              أي سمة تُستخدم لوصف الصورة للمستخدم؟<br>
+              <label><input type="radio" name="q2" value="0" required> alt</label>
+              <label><input type="radio" name="q2" value="1"> src</label>
+              <label><input type="radio" name="q2" value="2"> title</label>
+            </li>
+
+            <li>
+              كيف تفتح رابط في نافذة جديدة؟<br>
+              <label><input type="radio" name="q3" value="0" required> target="_blank"</label>
+              <label><input type="radio" name="q3" value="1"> rel="nofollow"</label>
+            </li>
+
+            <li>
+              ما الوسم الذي يمثل القائمة غير المرتبة؟<br>
+              <label><input type="radio" name="q4" value="0" required> &lt;ul&gt;</label>
+              <label><input type="radio" name="q4" value="1"> &lt;ol&gt;</label>
+            </li>
+
+            <li>
+              أي وسم يُستخدم لعنوان الصفحة في تبويب المتصفح؟<br>
+              <label><input type="radio" name="q5" value="0" required> &lt;title&gt;</label>
+              <label><input type="radio" name="q5" value="1"> &lt;h1&gt;</label>
+            </li>
+
+            <li>
+              ما الفرق بين <code>id</code> و <code>class</code>؟<br>
+              <label><input type="radio" name="q6" value="0" required> id فريد، class متعدد</label>
+              <label><input type="radio" name="q6" value="1"> العكس</label>
+            </li>
+
+            <li>
+              ما الميتا تاغ الذي يساعد عرض الصفحة على الموبايل؟<br>
+              <label><input type="radio" name="q7" value="0" required> viewport</label>
+              <label><input type="radio" name="q7" value="1"> robots</label>
+            </li>
+
+            <li>
+              لماذا نستخدم وسوم دلالية؟<br>
+              <label><input type="radio" name="q8" value="0" required> لتحسين السيمانتك والوصول وSEO</label>
+              <label><input type="radio" name="q8" value="1"> لتغيير ألوان</label>
+            </li>
+
+            <li>
+              ما الخاصية التي تؤخر تحميل الصور لتسريع الصفحة؟<br>
+              <label><input type="radio" name="q9" value="0" required> loading="lazy"</label>
+              <label><input type="radio" name="q9" value="1"> defer="img"</label>
+            </li>
+          </ol>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">أرسل الإجابات</button>
+            <div class="quiz-result" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== HTML LEVEL 2 ===== -->
+    <section id="html-l2" class="level locked" data-aos="fade-up">
+      <h2>المستوى 2 — HTML متقدم (النماذج، الجداول، الوصول)</h2>
+
+      <article class="lesson">
+        <h3>نماذج متقدمة Forms — شرح تفصيلي</h3>
+        <p>
+          في هذا المستوى سنغوص في النماذج: أنواع حقول الإدخال المختلفة، إدارة التحقق (validation) باستخدام
+          سمات HTML (مثل: <code>required</code>, <code>pattern</code>, <code>min/max</code>).
+          نغطي أيضاً الواجهات الودية: استخدام <code>&lt;label&gt;</code> مع <code>for</code>، استخدام <code>aria</code>
+          لتحسين القراءة من قبل برامج القارئ الصوتي.
+        </p>
+
+        <h4>أمثلة وتمارين عملية</h4>
+        <pre class="code">
+&lt;form action="/submit" method="post"&gt;
+  &lt;label for="email"&gt;البريد&lt;/label&gt;
+  &lt;input id="email" type="email" name="email" required placeholder="name@example.com"&gt;
+  &lt;label for="age"&gt;العمر&lt;/label&gt;
+  &lt;input id="age" type="number" name="age" min="10" max="100"&gt;
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;
+        </pre>
+
+        <p>
+          شرح تفصيلي لكل عنصر: <code>&lt;select&gt;</code>, <code>&lt;option&gt;</code>, <code>&lt;fieldset&gt;</code>, <code>&lt;legend&gt;</code>,
+          أنواع <code>input</code> مثل date, email, tel, url، وكيفية التعامل معها مع الجافاسكربت للتحقق الإضافي.
+        </p>
+      </article>
+
+      <article class="lesson">
+        <h3>الجداول والوصول — شرح معمّق</h3>
+        <p>
+          كيف تنشئ جدولًا متجاوبًا وقابلًا للوصول: استخدام <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;caption&gt;</code>
+          وسمات <code>scope</code> على خلايا العنوان لتحسين الوصول والقراءة.
+        </p>
+      </article>
+
+      <!-- HTML L2 QUIZ (15 questions) -->
+      <div class="quiz">
+        <h4>اختبار المستوى 2 — 15 سؤال</h4>
+        <form id="quiz-html-l2" class="quiz-form">
+          <ol>
+            <li>
+              ما وسم رأس الجدول؟<br>
+              <label><input type="radio" name="q0" value="0" required> &lt;thead&gt;</label>
+              <label><input type="radio" name="q0" value="1"> &lt;tbody&gt;</label>
+            </li>
+            <li>
+              ماذا تفعل سمة <code>required</code>؟<br>
+              <label><input type="radio" name="q1" value="0" required> تجبر المستخدم على ملء الحقل</label>
+              <label><input type="radio" name="q1" value="1"> تجعل الحقل مخفي</label>
+            </li>
+            <li>
+              أي وسم يستخدم لربط تسمية بحقل؟<br>
+              <label><input type="radio" name="q2" value="0" required> &lt;label for="id"&gt;</label>
+              <label><input type="radio" name="q2" value="1"> &lt;span&gt;</label>
+            </li>
+            <li>
+              ما فائدة <code>aria-label</code>؟<br>
+              <label><input type="radio" name="q3" value="0" required> وصف العنصر لقارئات الشاشة</label>
+              <label><input type="radio" name="q3" value="1"> تغيير لون العنصر</label>
+            </li>
+            <li>
+              أي وسم يُستخدم لعمل مجموعة حقول؟<br>
+              <label><input type="radio" name="q4" value="0" required> &lt;fieldset&gt;</label>
+              <label><input type="radio" name="q4" value="1"> &lt;group&gt;</label>
+            </li>
+
+            <!-- أكمل حتى 15 بأسئلة منطقية -->
+            <li><label><input type="radio" name="q5" value="0" required> pattern</label> هل يستخدم للتحقق بالأنماط؟ <label><input type="radio" name="q5" value="1"> validate</label></li>
+            <li><label><input type="radio" name="q6" value="0" required> caption</label> ما الوسم لوصف جدول؟ <label><input type="radio" name="q6" value="1"> legend</label></li>
+            <li><label><input type="radio" name="q7" value="0" required> input[type="tel"]</label> أي نوع للهواتف؟ <label><input type="radio" name="q7" value="1"> input[type="phone"]</label></li>
+            <li><label><input type="radio" name="q8" value="0" required> enctype</label> هل تُستخدم مع form لإرسال ملفات؟ <label><input type="radio" name="q8" value="1"> method</label></li>
+            <li><label><input type="radio" name="q9" value="0" required> id + for</label> كيف تربط label بinput؟ <label><input type="radio" name="q9" value="1"> aria-hidden</label></li>
+            <li><label><input type="radio" name="q10" value="0" required> select</label> أي وسم يسبب قائمة اختيار؟ <label><input type="radio" name="q10" value="1"> option</label></li>
+            <li><label><input type="radio" name="q11" value="0" required> min/max</label> هل يمكن تحديد نطاق للقيم الرقمية؟ <label><input type="radio" name="q11" value="1"> pattern only</label></li>
+            <li><label><input type="radio" name="q12" value="0" required> placeholder</label> ما الهدف منه؟ <label><input type="radio" name="q12" value="1"> يرسل قيمة افتراضية</label></li>
+            <li><label><input type="radio" name="q13" value="0" required> input[type="email"]</label> أي نوع يتأكد من شكل البريد؟ <label><input type="radio" name="q13" value="1"> input[type="text"]</label></li>
+            <li><label><input type="radio" name="q14" value="0" required> role</label> هل تستخدم لتعريف دور العنصر لواجهات الوصول؟ <label><input type="radio" name="q14" value="1"> none</label></li>
+          </ol>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">أرسل الإجابات</button>
+            <div class="quiz-result" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== HTML LEVEL 3 ===== -->
+    <section id="html-l3" class="level locked" data-aos="fade-up">
+      <h2>المستوى 3 — HTML احترافي: تحسين الأداء و SEO و Structured Data</h2>
+
+      <article class="lesson">
+        <h3>الـ SEO والـ Structured Data (JSON-LD)</h3>
+        <p>
+          سنشرح كيف تضيف بيانات وصفية لمواقعك عبر JSON-LD لتعريف المنتج، الحدث، الشخص أو المقال. هذا يساعد محركات البحث على فهم المحتوى وعرض rich snippets.
+        </p>
+        <pre class="code">
+&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "HTML Course",
+  "description": "كورس شامل",
+  "provider": {
+    "@type": "Organization",
+    "name": "Academia Plus"
+  }
+}
+&lt;/script&gt;
+        </pre>
+
+        <h4>تحسين الأداء</h4>
+        <ul>
+          <li>استخدم lazy loading للصور.</li>
+          <li>قلل DOM depth وعدد العناصر لتقليل reflow.</li>
+          <li>دمج وتقليل ملفات CSS/JS في الإنتاج.</li>
+        </ul>
+      </article>
+
+      <!-- HTML L3 QUIZ (20 questions) -->
+      <div class="quiz">
+        <h4>اختبار المستوى 3 — 20 سؤال</h4>
+        <form id="quiz-html-l3" class="quiz-form">
+          <ol>
+            <li>
+              ما الخاصية لتأخير تحميل الصور؟<br>
+              <label><input type="radio" name="q0" value="0" required> loading="lazy"</label>
+              <label><input type="radio" name="q0" value="1"> defer="img"</label>
+            </li>
+            <li>
+              أي صيغة صور عادةً أصغر؟<br>
+              <label><input type="radio" name="q1" value="0" required> WebP</label>
+              <label><input type="radio" name="q1" value="1"> BMP</label>
+            </li>
+            <li>
+              ما الغرض من JSON-LD؟<br>
+              <label><input type="radio" name="q2" value="0" required> إضافة بيانات وصفية لــ SEO</label>
+              <label><input type="radio" name="q2" value="1"> تنسيق الصور</label>
+            </li>
+
+            <!-- بقية الأسئلة حتى 20 (أضفت أسئلة منطقية وبعدها بقية الخيارات) -->
+            <li><label><input type="radio" name="q3" value="0" required> &lt;main&gt;</label> هل هذا الوسم يمثل المحتوى الرئيسي؟ <label><input type="radio" name="q3" value="1"> &lt;aside&gt;</label></li>
+            <li><label><input type="radio" name="q4" value="0" required> rel</label> أي سمة تستخدم لوصف علاقة الرابط؟ <label><input type="radio" name="q4" value="1"> href</label></li>
+            <li><label><input type="radio" name="q5" value="0" required> &lt;picture&gt;</label> هل تمكنك من تقديم صور بدائل؟ <label><input type="radio" name="q5" value="1"> &lt;img&gt;</label></li>
+            <li><label><input type="radio" name="q6" value="0" required> meta viewport</label> أي تاغ مهم للتجاوب؟ <label><input type="radio" name="q6" value="1"> meta robots</label></li>
+            <li><label><input type="radio" name="q7" value="0" required> aria-hidden</label> هل تخفي عنصر عن برامج القراء؟ <label><input type="radio" name="q7" value="1"> no</label></li>
+            <li><label><input type="radio" name="q8" value="0" required> &lt;link rel="preload"&gt;</label> هل تستخدم لتحميل موارد سريعة؟ <label><input type="radio" name="q8" value="1"> rel="stylesheet"</label></li>
+            <li><label><input type="radio" name="q9" value="0" required> lang</label> أي سمة تُحدد لغة الصفحة؟ <label><input type="radio" name="q9" value="1"> dir</label></li>
+            <li><label><input type="radio" name="q10" value="0" required> &lt;header&gt;</label> هل يصلح لعنوان الصفحة؟ <label><input type="radio" name="q10" value="1"> &lt;footer&gt;</label></li>
+            <li><label><input type="radio" name="q11" value="0" required> structured data</label> هل يساعد في rich snippets؟ <label><input type="radio" name="q11" value="1"> no</label></li>
+            <li><label><input type="radio" name="q12" value="0" required> defer</label> ماذا تفعل عند وضعها على سكربت؟ <label><input type="radio" name="q12" value="1"> تمنع تنفيذه نهائياً</label></li>
+            <li><label><input type="radio" name="q13" value="0" required> accessibility</label> هل تؤثر على تصميمك؟ <label><input type="radio" name="q13" value="1"> لا</label></li>
+            <li><label><input type="radio" name="q14" value="0" required> meta charset</label> أي تاغ يحدد الترميز؟ <label><input type="radio" name="q14" value="1"> meta viewport</label></li>
+            <li><label><input type="radio" name="q15" value="0" required> alt</label> ماذا تكتب في alt؟ <label><input type="radio" name="q15" value="1"> leave blank always</label></li>
+            <li><label><input type="radio" name="q16" value="0" required> use semantic tags</label> هل تُحسن SEO؟ <label><input type="radio" name="q16" value="1"> no</label></li>
+            <li><label><input type="radio" name="q17" value="0" required> preload</label> أي تقنية تستخدم لتحميل الموارد بسرعة؟ <label><input type="radio" name="q17" value="1"> lazy only</label></li>
+            <li><label><input type="radio" name="q18" value="0" required> picture + source</label> هل تُستخدم لمطابقة أحجام صور؟ <label><input type="radio" name="q18" value="1"> no</label></li>
+            <li><label><input type="radio" name="q19" value="0" required> CDN</label> كيف تُحسن تحميل الموارد؟ <label><input type="radio" name="q19" value="1"> no</label></li>
+          </ol>
+
+          <div class="form-actions">
+            <button type="submit" class="btn">أرسل الإجابات</button>
+            <div class="quiz-result" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== YouTube cards ========== -->
+    <section id="youtube" class="mt-5" data-aos="fade-up">
+      <h2 class="text-primary">قنوات YouTube مفيدة</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="yt-card">
+            <img src="https://i.ytimg.com/vi/0pThV8I3Y4g/hqdefault.jpg" alt="Elzero">
+            <h5>Elzero Web School</h5>
+            <p>شروحات عربية مرتبة من الصفر حتى الاحتراف.</p>
+            <a href="https://www.youtube.com/c/ElzeroWebSchool" target="_blank" class="btn btn-outline-primary">زيارة</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="yt-card">
+            <img src="https://i.ytimg.com/vi/3JluqTojuME/hqdefault.jpg" alt="Traversy">
+            <h5>Traversy Media</h5>
+            <p>دروس عملية ومشروعات واقعية.</p>
+            <a href="https://www.youtube.com/c/TraversyMedia" target="_blank" class="btn btn-outline-primary">زيارة</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="yt-card">
+            <img src="https://i.ytimg.com/vi/3Z50Q5Q0nJQ/hqdefault.jpg" alt="Kevin">
+            <h5>Kevin Powell</h5>
+            <p>محتوى متخصص في CSS وتنسيق الواجهات.</p>
+            <a href="https://www.youtube.com/kepowob" target="_blank" class="btn btn-outline-primary">زيارة</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Certificate trigger ========== -->
+    <section id="cert" class="text-center my-5" data-aos="fade-up">
+      <p>بعد إتمام مستويات HTML الثلاثة (والـ CSS في صفحته) يمكنك توليد شهادة الإتمام.</p>
+      <button id="generateCertHtml" class="btn btn-primary">توليد شهادة HTML</button>
+    </section>
+  </main>
+
+  <!-- Certificate Modal (shared usage) -->
+  <div id="certModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="certClose">&times;</button>
+      <h3>شهادة إتمام</h3>
+      <p>اكتب اسمك ليظهر على الشهادة:</p>
+      <input id="certName" type="text" placeholder="الاسم الكامل">
+      <div class="mt-3">
+        <button id="certPrintBtn" class="btn">طباعة الشهادة</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2025 Academia Plus</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="#"></script>
+  <script> AOS.init({duration:700, once:true}); </script>
+</body>
+</html>
